@@ -58,12 +58,14 @@ ARG BUILD_VERSION
 
 RUN set -eux; \
     apt-get update; \
+    apt-get upgrade -y; \
     apt-get install -y --no-install-recommends \
     ca-certificates \
     ; \
     rm -rf /var/log/*.log ; \
     rm -rf /var/log/apt ; \
-    rm -rf /var/lib/apt/lists/*
+    rm -rf /var/lib/apt/lists/*; \
+    pip install --no-cache-dir --disable-pip-version-check -U pip
 
 
 COPY --from=builder /build /
