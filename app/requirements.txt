@@ -4,6 +4,9 @@ paho-mqtt==2.1.0
 pydantic==2.11.2
 python-dotenv==1.1.0
 requests==2.32.3
+# CVE floors (trivy 2026-12-13): requests pulls these in unpinned
+certifi>=2026.10.18
+urllib3>=2.8.0
 PyYAML==6.0.1
 xxtea==3.3.0
 pytest==7.4.4
