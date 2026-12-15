@@ -83,7 +83,8 @@ def create_app():
 
         number_of_columns = int(columns) if columns.isdigit() else 0
         refresh_period = int(refresh) if refresh.isdigit() else 0
-        show_video = bool(request.cookies.get("show_video", "1"))
+        # An "is it set" test on text, never used as a number.
+        show_video = bool(request.cookies.get("show_video", "1"))  # nosemgrep: python.flask.security.injection.nan-injection.nan-injection
 
         if "video" in request.args:
             show_video = True
@@ -130,7 +131,8 @@ def create_app():
         resp.set_cookie("number_of_columns", str(number_of_columns))
         resp.set_cookie("refresh_period", str(refresh_period))
         resp.set_cookie("show_video", "1" if show_video else "")
-        fullscreen = "fullscreen" in request.args or bool(
+        # An "is it set" test on text, never used as a number.
+        fullscreen = "fullscreen" in request.args or bool(  # nosemgrep: python.flask.security.injection.nan-injection.nan-injection
             request.cookies.get("fullscreen")
         )
         resp.set_cookie("fullscreen", "1" if fullscreen else "")
