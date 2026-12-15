@@ -40,7 +40,9 @@ SC_SV = {
     },
 }
 APP_KEY = {"9319141212m2ik": "wyze_app_secret_key_132"}
-WYZE_APP_API_KEY = "WMXHYf79Nr5gIlt3r0r7p9Tcw5bvs6BB4U8O8nGJ"
+# The Wyze phone app's own key, the same for every install and public in the upstream
+# project since v1.1.0. Not an account credential.
+WYZE_APP_API_KEY = "WMXHYf79Nr5gIlt3r0r7p9Tcw5bvs6BB4U8O8nGJ"  # gitleaks:allow  nosemgrep: generic.secrets.security.detected-generic-api-key.detected-generic-api-key
 
 class AccessTokenError(Exception):
     pass
